@@ -58,12 +58,12 @@ python3 scripts/build-resume.py ~/Project/简历/李晓阳-硕士-AI应用开发
 | 206 条 | my-rag 离线评测集（检索 148 + 生成 58） | 简历「智能知识库问答系统」段 |
 | 19 条 | my-rag 知识图谱专项用例 | 同上 |
 | 0.706 → 0.941 | 51 条近义改写难例的 Hit@1 四级消融 | 同上 |
-| 265 个 | tiny-claw 单元测试，全部离线可跑 | 简历「自主编码 Agent 运行时」段 |
+| 266 个 | tiny-claw 单元测试，全部离线可跑 | 简历「自主编码 Agent 运行时」段；项目 README 与实跑一致（简历仍写 265，待同步） |
 | 1818 → 1013 | 每轮固定注入 Token（−44%） | 同上 |
 | 3.05 → 1.34 | Token 计量估算倍率偏差 | 同上 |
 | 21 / 20 / 7 / 300s | 错误码 / 恢复提示 / 高危规则 / 审批超时 | 同上 |
-| 20 / 6 / 31 / 14 | student-admin 的 API / 表 / 后端测试 / 决策记录 | 简历「其他开源项目」段 |
-| 22 / 10 | leo-api 的数据库迁移 / 模型 | 同上 |
+| 20 / 6 / 31 / 15 | student-admin 的 API / 表 / 后端测试 / 决策记录 | 该项目 README「30 秒速览」（简历仍写 14，待同步） |
+| 20 / 10 | leo-api 的数据库迁移 / 模型 | `full-stack/leo-api/` 的 `migrations/` 与 `models/` 目录实测（简历仍写 22，待同步） |
 | 234 / 7 / 5 | local-asr 的默认单测 / 真实模型 / 浏览器 E2E | 该项目 README「测试」与 `docs/test-report.md` |
 | 0.1795 / 0 | local-asr 断网实测中文 CER / 英文 WER | 该项目 README「离线验证」与 `docs/evidence/offline.txt` |
 | 21 | bookAgents 离线单测数 | 该项目 `pytest -q` 实跑 21 passed；README 原写 6 个已修正 |
@@ -88,7 +88,7 @@ cd public && python3 -m http.server 8899
 
 ## 项目截图 / 录屏怎么加
 
-`app.js` 顶部的 `MEDIA` 对象控制四个项目卡片的媒体位：
+`app.js` 顶部的 `MEDIA` 对象控制六个项目卡片的媒体位：
 
 ```js
 const MEDIA = {
