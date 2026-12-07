@@ -91,8 +91,8 @@ code {
 .brand-dot { color: var(--accent); }
 .nav nav { display: flex; gap: 14px; font-size: 14px; }
 .nav nav a {
-  display: inline-flex; align-items: center;
-  min-height: 44px; padding: 0 6px;   /* 触控目标 ≥ 44px */
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 44px; min-height: 44px; padding: 0 6px;
   color: var(--muted);
 }
 .nav nav a:hover { color: var(--accent); }
@@ -137,6 +137,20 @@ code {
   font-size: clamp(16px, 1.5vw, 18px);
   color: var(--ink-2);
 }
+.role-fit {
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  align-items: start;
+  gap: 18px;
+  margin-top: 26px;
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.role-fit p { margin: 0; font-size: 14px; }
+.role-fit ul { margin: 0; padding: 0; list-style: none; }
+.role-fit li { color: var(--muted); font-size: 14px; }
+.role-fit li + li { margin-top: 4px; }
 .hero-actions, .contact-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
 .btn {
   display: inline-flex; align-items: center; gap: 8px;
@@ -163,6 +177,36 @@ code {
 .hero-foot { margin: 34px 0 0; color: var(--muted); font-size: 14px; }
 
 /* ===== 项目卡 ===== */
+.project-index {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 32px;
+  margin: -12px 0 48px;
+  border-top: 1px solid var(--line);
+}
+.project-index a {
+  display: grid;
+  grid-template-columns: 32px minmax(130px, 1fr) auto;
+  align-items: center;
+  column-gap: 12px;
+  min-height: 86px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+}
+.project-index a:nth-child(odd) { padding-right: 16px; }
+.project-index a:nth-child(even) { padding-left: 16px; }
+.project-index a:hover { text-decoration: none; background: var(--surface); }
+.project-index a:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.project-index span { color: var(--accent); font-size: 12px; font-weight: 700; }
+.project-index strong { font-size: 14px; }
+.project-index small { grid-column: 2; margin-top: -24px; color: var(--muted); font-size: 12px; }
+.project-index b {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  color: var(--accent);
+  font-size: 12px;
+  text-align: right;
+}
 .project {
   border: 1px solid var(--line);
   border-radius: 10px;
@@ -287,7 +331,7 @@ code {
 @media (max-width: 600px) {
   .lightbox { padding: 48px 8px 20px; gap: 4px; }
   .lb-img { max-width: 96vw; max-height: 72vh; }
-  .lb-nav { width: 40px; height: 40px; font-size: 26px; }
+  .lb-nav { width: 44px; height: 44px; font-size: 26px; }
   .lb-cap { font-size: 13px; }
 }
 
@@ -324,6 +368,13 @@ code {
 }
 .footer p { margin: 0; }
 .footer-note { margin-top: 6px !important; opacity: .8; }
+.footer-experiment { display: flex; flex-wrap: wrap; gap: 4px 8px; }
+.footer-experiment span { text-transform: uppercase; letter-spacing: .08em; }
+.footer-experiment a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
 
 /* ===== 响应式 ===== */
 @media (max-width: 840px) {
@@ -334,6 +385,9 @@ code {
   .footer { padding-left: 20px; padding-right: 20px; }
   .stats { grid-template-columns: repeat(2, 1fr); row-gap: 24px; }
   .project-grid, .capabilities { grid-template-columns: 1fr; }
+  .project-index { grid-template-columns: 1fr; gap: 0; }
+  .project-index a:nth-child(odd), .project-index a:nth-child(even) { padding-left: 0; padding-right: 0; }
+  .role-fit { grid-template-columns: 1fr; gap: 8px; }
   .project-head { gap: 14px; }
   .timeline li { grid-template-columns: 1fr; gap: 6px; }
   .hero h1 { max-width: none; }

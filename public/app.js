@@ -53,6 +53,37 @@ const MEDIA = {
   }
 };
 
+const PROJECT_INDEX = [
+  { id: "my-rag", title: "Agentic RAG", note: "206 条评测与失败复盘", action: "代码与截图" },
+  { id: "tiny-claw", title: "自主编码 Agent", note: "266 测试，上下文成本 −44%", action: "代码与录屏" },
+  { id: "student-admin", title: "学员管理平台", note: "20 API / 6 表 / 31 测试", action: "演示与源码" },
+  { id: "book-agents", title: "多 Agent 创作", note: "32 章定稿，23.7 万字", action: "代码与界面" },
+  { id: "local-asr", title: "本地语音识别", note: "234 测试，离线与隐私优先", action: "代码与录屏" },
+  { id: "leo-api", title: "全栈 API", note: "Node.js + Redis SSE 实时链路", action: "源码与架构" }
+];
+
+function renderProjectIndex() {
+  const index = document.querySelector(".project-index");
+  if (!index) return;
+
+  index.replaceChildren(...PROJECT_INDEX.map((project, position) => {
+    const link = document.createElement("a");
+    link.href = "#" + project.id;
+
+    const number = document.createElement("span");
+    number.textContent = String(position + 1).padStart(2, "0");
+    const title = document.createElement("strong");
+    title.textContent = project.title;
+    const note = document.createElement("small");
+    note.textContent = project.note;
+    const action = document.createElement("b");
+    action.textContent = project.action;
+
+    link.append(number, title, note, action);
+    return link;
+  }));
+}
+
 /* 图片放大灯箱：点击截图放大到接近原图，支持左右切换 / Esc / 点击遮罩关闭 */
 function openLightbox(src, caption, gallery, index) {
   let box = document.getElementById("lightbox");
@@ -62,22 +93,13 @@ function openLightbox(src, caption, gallery, index) {
     box.className = "lightbox";
     box.setAttribute("role", "dialog");
     box.setAttribute("aria-modal", "true");
+    box.setAttribute("aria-label", "项目界面截图");
     box.innerHTML =
       '<button class="lb-close" type="button" aria-label="关闭">×</button>' +
       '<button class="lb-nav lb-prev" type="button" aria-label="上一张">‹</button>' +
       '<figure class="lb-figure"><img class="lb-img" alt=""><figcaption class="lb-cap"></figcaption></figure>' +
       '<button class="lb-nav lb-next" type="button" aria-label="下一张">›</button>';
     document.body.appendChild(box);
-
-    const close = () => { box.classList.remove("open"); document.body.style.overflow = ""; };
-    box.addEventListener("click", (e) => { if (e.target === box) close(); });
-    box.querySelector(".lb-close").addEventListener("click", close);
-    document.addEventListener("keydown", (e) => {
-      if (!box.classList.contains("open")) return;
-      if (e.key === "Escape") close();
-      if (e.key === "ArrowLeft") box.querySelector(".lb-prev").click();
-      if (e.key === "ArrowRight") box.querySelector(".lb-next").click();
-    });
   }
 
   const hasNav = Array.isArray(gallery) && gallery.length > 1;
@@ -108,6 +130,49 @@ function openLightbox(src, caption, gallery, index) {
   }
   box.classList.add("open");
   document.body.style.overflow = "hidden";
+  box.setAttribute("aria-label", caption || "项目界面截图");
+
+  const trigger = document.activeElement;
+  const close = () => {
+    box.classList.remove("open");
+    document.body.style.overflow = "";
+    if (trigger && typeof trigger.focus === "function") trigger.focus();
+  };
+  box.onclick = (e) => { if (e.target === box) close(); };
+  box.querySelector(".lb-close").onclick = close;
+  box.onkeydown = (e) => {
+    if (e.key === "Escape") {
+      e.preventDefault();
+      close();
+      return;
+    }
+    if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      box.querySelector(".lb-prev").click();
+      return;
+    }
+    if (e.key === "ArrowRight") {
+      e.preventDefault();
+      box.querySelector(".lb-next").click();
+      return;
+    }
+    if (e.key !== "Tab") return;
+    const controls = Array.from(box.querySelectorAll("button")).filter((control) => {
+      return control.offsetParent !== null;
+    });
+    if (controls.length === 0) return;
+    const first = controls[0];
+    const last = controls[controls.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  };
+  const closeButton = box.querySelector(".lb-close");
+  closeButton.focus();
 }
 
 function renderMedia() {
@@ -238,6 +303,7 @@ function renderMedia() {
 }
 
 renderMedia();
+renderProjectIndex();
 
 const yearEl = document.getElementById("year");
 if (yearEl) yearEl.textContent = String(new Date().getFullYear());
