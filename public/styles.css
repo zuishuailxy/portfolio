@@ -368,7 +368,7 @@ code {
 }
 .footer p { margin: 0; }
 .footer-note { margin-top: 6px !important; opacity: .8; }
-.footer-experiment { display: flex; flex-wrap: wrap; gap: 4px 8px; }
+.footer-experiment { display: flex; flex-direction: column; align-items: flex-start; }
 .footer-experiment span { text-transform: uppercase; letter-spacing: .08em; }
 .footer-experiment a {
   display: inline-flex;
